@@ -5,10 +5,30 @@ const btnAnterior = document.querySelector('.flecha-izq');
 const btnSiguiente = document.querySelector('.flecha-der');
 const slides = [...document.querySelectorAll('.slide')];
 
+// Agrega o reemplaza aquí las rutas de las fotos y videos locales.
+const mediosRecuerdo = [
+    'fotos/WhatsApp Image 2026-12-29 at 10.46.29 PM.jpeg',
+    'fotos/WhatsApp Image 2026-12-29 at 10.46.29 PM (1).jpeg',
+    'fotos/WhatsApp Image 2026-12-29 at 10.46.29 PM (2).jpeg',
+    'fotos/WhatsApp Image 2026-12-29 at 10.46.29 PM (3).jpeg',
+    'fotos/WhatsApp Image 2026-12-29 at 10.46.30 PM.jpeg',
+    'fotos/WhatsApp Image 2026-12-29 at 10.46.30 PM (1).jpeg',
+    'fotos/WhatsApp Image 2026-12-29 at 10.46.30 PM (2).jpeg',
+    'fotos/WhatsApp Image 2026-12-29 at 10.46.30 PM (3).jpeg',
+    'fotos/WhatsApp Image 2026-12-29 at 10.46.30 PM (4).jpeg',
+    'fotos/WhatsApp Image 2026-12-29 at 11.10.02 PM (1).jpeg',
+    'fotos/WhatsApp Image 2026-12-29 at 11.12.52 PM.jpeg',
+    'fotos/WhatsApp Image 2026-12-29 at 11.12.52 PM (1).jpeg',
+    'fotos/WhatsApp Video 2026-12-29 at 10.46.29 PM.mp4',
+];
+const capaRecuerdos = document.querySelector('.recuerdos');
+
 const DURACION_SOLAPA = 650;
 const DURACION_CARTA = 650;
 const DURACION_LAYOUT = 550;
 const DURACION_CARRUSEL = 700;
+const DURACION_FADE_RECUERDO = 5000;
+const CANTIDAD_RECUERDOS = 7;
 
 let indice = 0;
 let posicion = 1;
@@ -16,6 +36,143 @@ let carruselOcupado = false;
 let arrastrando = false;
 let inicioToqueX = 0;
 let desplazamientoToque = 0;
+
+function iniciarRecuerdos() {
+    if (mediosRecuerdo.length === 0 || !capaRecuerdos) return;
+
+    const ordenMedios = [...mediosRecuerdo];
+    const recuerdos = Array.from({ length: CANTIDAD_RECUERDOS }, () => {
+        const marco = document.createElement('div');
+        marco.className = 'recuerdo-flotante';
+        capaRecuerdos.appendChild(marco);
+        return { marco };
+    });
+    let indiceImagen = 0;
+    let ultimaImagen = '';
+
+    function mezclarImagenes() {
+        for (let i = ordenMedios.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [ordenMedios[i], ordenMedios[j]] = [ordenMedios[j], ordenMedios[i]];
+        }
+        if (ordenMedios.length > 1 && ordenMedios[0] === ultimaImagen) {
+            [ordenMedios[0], ordenMedios[1]] = [ordenMedios[1], ordenMedios[0]];
+        }
+        indiceImagen = 0;
+    }
+
+    function buscarPosicion(ancho, alto, marcoActual) {
+        const protegidos = [
+            ...document.querySelectorAll(
+                '.slide.activa h1, .slide.activa .sorpresa, .slide.activa .contenedor, ' +
+                '.slide.activa .mensaje, .slide.activa .botones, .slide.activa .bx, .flecha, .puntos'
+            ),
+            ...recuerdos
+                .map(({ marco }) => marco)
+                .filter((marco) => (
+                    marco !== marcoActual &&
+                    window.getComputedStyle(marco).visibility !== 'hidden'
+                )),
+        ].map((elemento) => elemento.getBoundingClientRect());
+        const margen = 12;
+        const maxX = Math.max(margen, window.innerWidth - ancho - margen);
+        const maxY = Math.max(margen, window.innerHeight - alto - margen);
+
+        for (let intento = 0; intento < 90; intento += 1) {
+            const x = margen + Math.random() * (maxX - margen);
+            const y = margen + Math.random() * (maxY - margen);
+            const candidato = {
+                left: x - 8,
+                right: x + ancho + 8,
+                top: y - 8,
+                bottom: y + alto + 8,
+            };
+            const chocaConContenido = protegidos.some((rect) => (
+                candidato.left < rect.right &&
+                candidato.right > rect.left &&
+                candidato.top < rect.bottom &&
+                candidato.bottom > rect.top
+            ));
+
+            if (!chocaConContenido) return { x, y };
+        }
+
+        return null;
+    }
+
+    function mostrarEnPosicion(recuerdo, ruta, medio) {
+        const { marco } = recuerdo;
+        const anchoBase = window.innerWidth <= 560
+            ? 96 + Math.random() * 16
+            : 132 + Math.random() * 28;
+        const ancho = Math.min(anchoBase, Math.max(64, window.innerWidth - 24));
+        const alto = ancho * 1.28;
+        const posicion = buscarPosicion(ancho, alto, marco);
+
+        if (!posicion) {
+            setTimeout(() => mostrarEnPosicion(recuerdo, ruta, medio), 800);
+            return;
+        }
+
+        marco.style.width = `${ancho}px`;
+        marco.style.height = `${alto}px`;
+        marco.style.left = `${posicion.x}px`;
+        marco.style.top = `${posicion.y}px`;
+        marco.style.setProperty('--giro', `${Math.random() * 18 - 9}deg`);
+        marco.classList.add('visible');
+
+        if (medio instanceof HTMLVideoElement) {
+            medio.currentTime = 0;
+            medio.play().catch((error) => {
+                console.error(`No se pudo reproducir el video de recuerdo: ${ruta}`, error);
+            });
+        }
+
+        const tiempoVisible = 4000 + Math.random() * 3000;
+        const pausa = 300 + Math.random() * 600;
+        setTimeout(() => {
+            marco.classList.remove('visible');
+            if (medio instanceof HTMLVideoElement) {
+                setTimeout(() => medio.pause(), DURACION_FADE_RECUERDO);
+            }
+            setTimeout(() => prepararSiguiente(recuerdo), DURACION_FADE_RECUERDO + pausa);
+        }, DURACION_FADE_RECUERDO + tiempoVisible);
+    }
+
+    function prepararSiguiente(recuerdo) {
+        if (indiceImagen >= ordenMedios.length) mezclarImagenes();
+
+        const ruta = ordenMedios[indiceImagen];
+        indiceImagen += 1;
+        ultimaImagen = ruta;
+
+        const esVideo = ruta.toLowerCase().endsWith('.mp4');
+        const medio = document.createElement(esVideo ? 'video' : 'img');
+        medio.className = 'recuerdo-foto';
+        if (esVideo) {
+            medio.muted = true;
+            medio.loop = true;
+            medio.playsInline = true;
+            medio.preload = 'auto';
+            medio.onloadeddata = () => mostrarEnPosicion(recuerdo, ruta, medio);
+        } else {
+            medio.alt = '';
+            medio.onload = () => mostrarEnPosicion(recuerdo, ruta, medio);
+        }
+        medio.onerror = () => {
+            console.error(`No se pudo cargar el recuerdo: ${ruta}`);
+            setTimeout(() => prepararSiguiente(recuerdo), 500);
+        };
+        recuerdo.marco.replaceChildren(medio);
+        medio.src = ruta;
+        if (esVideo) medio.load();
+    }
+
+    mezclarImagenes();
+    recuerdos.forEach((recuerdo, indiceRecuerdo) => {
+        setTimeout(() => prepararSiguiente(recuerdo), indiceRecuerdo * 650);
+    });
+}
 
 function esperar(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
@@ -250,6 +407,7 @@ crearPuntos();
 prepararCarruselInfinito();
 slides.forEach(prepararCarta);
 colocarPista(1);
+iniciarRecuerdos();
 
 btnAnterior.addEventListener('click', irAnterior);
 btnSiguiente.addEventListener('click', irSiguiente);
