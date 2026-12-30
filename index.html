@@ -7,29 +7,79 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap" rel="stylesheet">
-    <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
+    <link href="https://cdn.boxicons.com/fonts/basic/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Te amo mi Corazon de melon✨</h1>
-    <p class="sorpresa">amooor, es tan corto el cariño</p>
-   
-    <div class="contenedor">
-        <div class="superior"></div>
-    
-        <div class="mensaje">
-          Eres la persona más increíble que he conocido. Cada momento contigo es un tesoro que guardo en mi corazón. Tu sonrisa ilumina mis días y tu amor me da fuerzas para enfrentar cualquier desafío. Gracias por ser mi compañera, mi confidente y mi mejor amiga. Te amo con todo mi ser y estoy emocionado por compartir muchos más momentos juntos.
-            <p>Alejandro.</p>
+    <main class="carrusel">
+        <button class="flecha flecha-izq" type="button" aria-label="Carta anterior">‹</button>
+
+        <div class="ventana">
+            <div class="pista" id="pista">
+                <!-- Carta 1 -->
+                <article class="slide">
+                    <h1>Te amo mi Corazón de melón&nbsp;✨</h1>
+                    <p class="sorpresa">amooor, es tan corto el cariño</p>
+                    <div class="contenedor">
+                        <div class="superior"></div>
+                        <div class="mensaje">
+                            Eres la persona más increíble que he conocido. Cada momento contigo es un tesoro que guardo en mi corazón. Tu sonrisa ilumina mis días y tu amor me da fuerzas para enfrentar cualquier desafío. Gracias por ser mi compañera, mi confidente y mi mejor amiga. Te amo con todo mi ser y estoy emocionado por compartir muchos más momentos juntos.
+                            <p>Alejandro.</p>
+                        </div>
+                        <div class="carta"></div>
+                        <i class="bx bxs-heart" aria-hidden="true"></i>
+                    </div>
+                    <div class="botones">
+                        <button class="boton btn-abrir" type="button">Abrir</button>
+                        <button class="boton btn-cerrar" type="button">Cerrar</button>
+                    </div>
+                </article>
+
+                <!-- Carta 2: reemplaza el título y el mensaje cuando la tengas lista -->
+                <article class="slide">
+                    <h1>Otro mesecito mas juntos mi amor&nbsp;💌</h1>
+                    <p class="sorpresa">10.30.26</p>
+                    <div class="contenedor">
+                        <div class="superior"></div>
+                        <div class="mensaje">
+                         Ya dos meses juntos mi amor, dos meses donde eh aprendido muchas cosas a tu lado. Quiero darte las gracias por brintarme tu compañia durante estos dias, por todo los momentos que hemos pasado. 
+                            <p>Alejandro.</p>
+                        </div>
+                        <div class="carta"></div>
+                        <i class="bx bxs-heart" aria-hidden="true"></i>
+                    </div>
+                    <div class="botones">
+                        <button class="boton btn-abrir" type="button">Abrir</button>
+                        <button class="boton btn-cerrar" type="button">Cerrar</button>
+                    </div>
+                </article>
+
+                <!-- Carta 3: duplica un article.slide para agregar más -->
+                <article class="slide">
+                    <h1>Un detalle más&nbsp;✨</h1>
+                    <p class="sorpresa">todavía hay más cariño</p>
+                    <div class="contenedor">
+                        <div class="superior"></div>
+                        <div class="mensaje">
+                            Aquí puedes poner otra carta. El carrusel ya está preparado: solo edita este bloque o copia una diapositiva nueva.
+                            <p>Alejandro.</p>
+                        </div>
+                        <div class="carta"></div>
+                        <i class="bx bxs-heart" aria-hidden="true"></i>
+                    </div>
+                    <div class="botones">
+                        <button class="boton btn-abrir" type="button">Abrir</button>
+                        <button class="boton btn-cerrar" type="button">Cerrar</button>
+                    </div>
+                </article>
+            </div>
         </div>
-        <div class="carta">
-           <i class='bx  bxs-heart'  style='color:#070606'></i> 
-        </div>
-       </div>
-       <div class="botones">
-        <button class="boton" id="Abrir">Abrir</button>
-        <button class="boton" id="Cerrar">Cerrar</button>
-    </div>
+
+        <button class="flecha flecha-der" type="button" aria-label="Carta siguiente">›</button>
+    </main>
+
+    <div class="puntos" id="puntos" aria-label="Cartas"></div>
+
     <script src="script.js"></script>
-    
 </body>
 </html>

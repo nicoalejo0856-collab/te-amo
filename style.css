@@ -1,3 +1,12 @@
+:root {
+    --alto-carta: 200px;
+    --ancho-sobre: 360px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     display: flex;
     justify-content: center;
@@ -6,79 +15,148 @@ body {
     min-height: 100vh;
     background-color: #fae1dd;
     margin: 0;
+    padding: 16px 8px 24px;
     overflow-x: hidden;
+    overflow-y: auto;
+    font-family: "Fjalla One", sans-serif;
 }
+
+.carrusel {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    align-items: center;
+    width: min(100%, 760px);
+    gap: 4px;
+}
+
+.ventana {
+    overflow: hidden;
+    width: 100%;
+    touch-action: pan-y;
+}
+
+.pista {
+    display: flex;
+    will-change: transform;
+}
+
+.slide {
+    --alto-carta: 200px;
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 4px 4px;
+    transform: scale(0.9);
+    opacity: 0.45;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+}
+
+.slide.activa {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.pista.sin-transicion .slide {
+    transition: none;
+}
+
+h1 {
+    margin: 0 0 8px;
+    text-align: center;
+}
+
+.sorpresa {
+    margin: -4px 0 0;
+    text-align: center;
+}
+
 .contenedor {
-   position: relative;
-   margin-top: 35px;
+    position: relative;
+    margin-top: 35px;
+    width: var(--ancho-sobre);
+    height: 240px;
+    perspective: 900px;
+    overflow: hidden;
+    transition: margin-top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .superior {
     position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
     border-left: 180px solid transparent;
     border-right: 180px solid transparent;
     border-top: 120px solid #f08080;
     border-bottom: 120px solid transparent;
-    transition: transform 0.75s;
-    transform-origin: top;
+    transform-origin: top center;
+    transform-style: preserve-3d;
 }
-.mensaje{
+
+.mensaje {
     position: absolute;
-    padding: 1.25rem 1.5rem 1rem;
+    top: 0;
+    left: 0;
+    padding: 1.35rem 1.5rem 1.35rem;
     line-height: 1.25;
-    box-sizing: border-box;
     text-align: center;
-    font-family: "Fjalla One", sans-serif;
     font-size: 14px;
     background: #eae2b7;
-    width: 360px;
-    height: 260px;
-    z-index: -1;
-    transition: transform 0.75s ease-in-out;
-    overflow: hidden;
+    width: var(--ancho-sobre);
+    min-height: var(--alto-carta);
+    z-index: 1;
 }
-.mensaje::before{
+
+.mensaje::before {
     content: "";
     border-style: dotted;
     position: absolute;
     top: 12px;
     left: 12px;
     right: 12px;
-    bottom: 28px;
+    bottom: 12px;
 }
-.mensaje p{
+
+.mensaje p {
     position: relative;
-    margin: 8px 0 0;
-    top: 0;
+    margin: 10px 0 0;
     font-size: 12px;
 }
+
 .carta {
-    font-family: "Fjalla One", sans-serif;
-    font-size: 14px;
-    line-height: 1.25;
+    position: relative;
+    z-index: 2;
     border-left: 180px solid #f8ad9d;
     border-right: 180px solid #f4978e;
     border-top: 120px solid transparent;
     border-bottom: 120px solid #f8ad9d;
 }
-.bx{
+
+.bx {
     position: absolute;
+    z-index: 4;
     color: #f6406a;
     top: 90px;
-    right: 155px;
+    left: 150px;
     font-size: 60px;
     animation: palpitar 0.6s linear infinite;
+}
 
-}
-.sorpresa{
-    margin-top: -20px;
-}
-.botones{
+.botones {
     margin-top: 15px;
     display: flex;
     justify-content: center;
     gap: 20px;
 }
-.boton{
+
+.boton,
+.flecha,
+.punto {
+    font-family: inherit;
+}
+
+.boton {
     padding: 10px 20px;
     background: linear-gradient(135deg, #ff66b2, #ff4081);
     background-size: 200% 200%;
@@ -88,53 +166,165 @@ body {
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: all 0.3s ease-in-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-position 0.3s ease;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
-.boton:hover {
+
+.boton:hover:not(:disabled) {
     background-position: 100% 100%;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
     transform: translateY(-3px);
 }
-/* para javascript */
- .abrir-superior {
+
+.boton:disabled,
+.flecha:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.flecha {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: #ff4081;
+    color: white;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.flecha:hover:not(:disabled) {
+    transform: scale(1.08);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.puntos {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.punto {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #f4978e;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease, width 0.3s ease;
+}
+
+.punto.activo {
+    width: 28px;
+    border-radius: 999px;
+    background: #ff4081;
+}
+
+.slide.carta-abierta .contenedor {
+    margin-top: calc(var(--alto-carta) + 28px);
+    overflow: visible;
+}
+
+.abrir-superior {
     transform: rotateX(180deg);
- }
- .abrir-mensaje {
-    transform: translateY(-145px);
- }
- .bx-rotada {
-    color: #f6406a;
+}
+
+.abrir-mensaje {
+    transform: translateY(calc(-1 * (var(--alto-carta) + 12px)));
+}
+
+.bx-abierto {
     animation: none;
- }
+    transform: scale(1.08);
+}
 
 @keyframes palpitar {
-    0% {
-        transform: scale(1.07);
+    0% { transform: scale(1.07); }
+    50% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+}
+
+@media (max-width: 700px) {
+    h1 {
+        font-size: 1.4rem;
+        padding: 0 6px;
     }
-    50% {
-        transform: scale(1.0);
-    }
-    100% {
-        transform: scale(1.08);
+
+    .contenedor {
+        margin-top: 42px;
     }
 }
-@media (max-width: 500px) {
-    h1 {
-        text-align: center;
-        font-size: 1.7rem;
-        padding: 0 12px;
+
+@media (max-width: 560px) {
+    .carrusel {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "ventana ventana"
+            "izquierda derecha";
+        width: 100%;
+        gap: 12px 16px;
     }
+
+    .ventana {
+        grid-area: ventana;
+    }
+
+    .flecha-izq {
+        grid-area: izquierda;
+        justify-self: end;
+    }
+
+    .flecha-der {
+        grid-area: derecha;
+        justify-self: start;
+    }
+}
+
+@media (max-width: 420px) {
+    :root {
+        --ancho-sobre: 300px;
+    }
+
+    .superior {
+        border-left-width: 150px;
+        border-right-width: 150px;
+        border-top-width: 100px;
+        border-bottom-width: 100px;
+    }
+
+    .carta {
+        border-left-width: 150px;
+        border-right-width: 150px;
+        border-top-width: 100px;
+        border-bottom-width: 100px;
+    }
+
     .contenedor {
-        margin-top: 55px;
+        height: 200px;
     }
-    .mensaje {
-        width: 320px;
-        height: 250px;
-        left: 20px;
-        font-size: 13px;
+
+    .bx {
+        top: 74px;
+        left: 120px;
+        font-size: 52px;
     }
-    .abrir-mensaje {
-        transform: translateY(-125px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pista,
+    .slide,
+    .contenedor,
+    .superior,
+    .mensaje,
+    .boton,
+    .flecha,
+    .punto,
+    .bx {
+        transition: none;
+        animation: none;
     }
 }
