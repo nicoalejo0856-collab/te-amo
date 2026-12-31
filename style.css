@@ -83,6 +83,7 @@ body {
 
 .slide {
     --alto-carta: 200px;
+    position: relative;
     flex: 0 0 100%;
     display: flex;
     flex-direction: column;
@@ -120,6 +121,147 @@ h1 {
     perspective: 900px;
     overflow: hidden;
     transition: margin-top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nota-posdata {
+    position: absolute;
+    top: 118px;
+    left: calc(100% - 116px);
+    z-index: 5;
+    width: 140px;
+    padding: 12px 10px;
+    border: 1px solid #e5cf9e;
+    background: #fff8dc;
+    box-shadow: 0 5px 14px rgba(84, 39, 45, 0.24);
+    color: #563c45;
+    font-family: cursive;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: center;
+    transform: rotate(7deg);
+}
+
+.carta-posdata .contenedor {
+    overflow: visible;
+}
+
+.fuegos-artificiales {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.explosion {
+    position: absolute;
+    width: clamp(88px, 17vw, 120px);
+    height: clamp(88px, 17vw, 120px);
+    border-radius: 50%;
+    opacity: 0;
+    animation: explotar 3.2s ease-out infinite;
+}
+
+.explosion::before {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+        var(--color) 0deg 3deg,
+        transparent 3deg 30deg
+    );
+    content: "";
+    mask: radial-gradient(circle, transparent 0 18%, #000 23% 100%);
+}
+
+.explosion::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color);
+    box-shadow:
+        0 -42px var(--color),
+        30px -30px var(--color),
+        42px 0 var(--color),
+        30px 30px var(--color),
+        0 42px var(--color),
+        -30px 30px var(--color),
+        -42px 0 var(--color),
+        -30px -30px var(--color);
+    content: "";
+    transform: translate(-50%, -50%);
+}
+
+.explosion-uno {
+    top: 8%;
+    left: 5%;
+    --color: #ff4081;
+}
+
+.explosion-dos {
+    top: 20%;
+    right: 5%;
+    --color: #4385ff;
+    animation-delay: 0.4s;
+}
+
+.explosion-tres {
+    top: 34%;
+    left: 42%;
+    --color: #ffb703;
+    animation-delay: 0.8s;
+}
+
+.explosion-cuatro {
+    top: 49%;
+    left: 18%;
+    --color: #8a5cff;
+    animation-delay: 1.2s;
+}
+
+.explosion-cinco {
+    top: 65%;
+    right: 17%;
+    --color: #00a896;
+    animation-delay: 1.6s;
+}
+
+.explosion-seis {
+    top: 78%;
+    left: 38%;
+    --color: #ff7b00;
+    animation-delay: 2s;
+}
+
+.explosion-siete {
+    top: 12%;
+    right: 28%;
+    --color: #e83e8c;
+    animation-delay: 2.4s;
+}
+
+.explosion-ocho {
+    top: 42%;
+    right: 8%;
+    --color: #2a9d8f;
+    animation-delay: 2.8s;
+}
+
+.explosion-nueve {
+    top: 86%;
+    left: 7%;
+    --color: #f4a261;
+    animation-delay: 3.2s;
+}
+
+.explosion-diez {
+    top: 82%;
+    right: 2%;
+    --color: #6c63ff;
+    animation-delay: 3.6s;
 }
 
 .superior {
@@ -294,6 +436,13 @@ h1 {
     50% { transform: translateY(-5px) rotate(var(--giro)); }
 }
 
+@keyframes explotar {
+    0% { opacity: 0; transform: scale(0.15) rotate(0deg); }
+    18% { opacity: 0.95; }
+    70% { opacity: 0.75; }
+    100% { opacity: 0; transform: scale(1) rotate(18deg); }
+}
+
 @media (max-width: 700px) {
     h1 {
         font-size: 1.4rem;
@@ -380,6 +529,11 @@ h1 {
     .punto,
     .bx {
         transition: none;
+        animation: none;
+    }
+
+    .explosion {
+        opacity: 0.75;
         animation: none;
     }
 }

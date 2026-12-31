@@ -7,6 +7,8 @@ const slides = [...document.querySelectorAll('.slide')];
 
 // Agrega o reemplaza aquí las rutas de las fotos y videos locales.
 const mediosRecuerdo = [
+    'WhatsApp Image 2026-12-30 at 10.01.55 PM.jpeg',
+    'WhatsApp Image 2026-12-30 at 10.01.55 PM (1).jpeg',
     'fotos/WhatsApp Image 2026-12-29 at 10.46.29 PM.jpeg',
     'fotos/WhatsApp Image 2026-12-29 at 10.46.29 PM (1).jpeg',
     'fotos/WhatsApp Image 2026-12-29 at 10.46.29 PM (2).jpeg',
